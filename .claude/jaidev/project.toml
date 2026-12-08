@@ -1,0 +1,16 @@
+# jaidev profile for Console. Rerun /jaidev:init once code exists to add
+# commands, source/test directories and reviewers.
+
+stack = ["python", "react", "typescript", "github"]
+
+[branches]
+integration = "dev"
+protected = ["main"]
+
+[git]
+host = "github"
+repo = "AbhishekPok/Console"
+
+[commands]
+test = "cd backend && uv run pytest"
+lint = "cd backend && uv run ruff check . && cd ../frontend && npm run typecheck"
