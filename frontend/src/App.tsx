@@ -1,0 +1,111 @@
+import { useCallback, useEffect, useState } from "react";
+import { NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { api, HttpError, type Me } from "./api";
+import { Login } from "./pages/Login";
+import { Overview } from "./pages/Overview";
+import { Inventory } from "./pages/Inventory";
+import { Sources } from "./pages/Sources";
+import { Audit } from "./pages/Audit";
+import { Settings } from "./pages/Settings";
+import { AccountIsland } from "./AccountIsland";
+import { Icon } from "./icons";
+
+const COLLAPSE_KEY = "console.sidebar.collapsed";
+
+export function App() {
+  const [me, setMe] = useState<Me | null>(null);
+  const [checked, setChecked] = useState(false);
+  const [error, setError] = useState("");
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSE_KEY) === "1");
+
+  const load = useCallback(() => {
+    api
+      .me()
+      .then((m) => {
+        setMe(m);
+        setError("");
+      })
+      .catch((e: unknown) => {
+        setMe(null);
+        if (e instanceof HttpError && e.status === 403) setError(e.message);
+      })
+      .finally(() => setChecked(true));
+  }, []);
+
+  useEffect(load, [load]);
+
+  if (!checked) return <p className="muted pad">Loading…</p>;
+  if (!me) return <Login onLoggedIn={load} error={error} />;
+
+  const logout = async () => {
+    await api.logout();
+    setMe(null);
+  };
+
+  const toggle = () =>
+    setCollapsed((c) => {
+      localStorage.setItem(COLLAPSE_KEY, c ? "0" : "1");
+      return !c;
+    });
+
+  const links = [
+    { to: "/", label: "Overview", icon: "overview" as const, show: true },
+    { to: "/inventory", label: "Inventory", icon: "inventory" as const, show: true },
+    { to: "/sources", label: "Sources", icon: "sources" as const, show: true },
+    { to: "/audit", label: "Audit", icon: "audit" as const, show: me.roles.includes("admin") },
+  ];
+
+  return (
+    <div className={`shell${collapsed ? " collapsed" : ""}`}>
+      <aside className="side">
+        <div className="side-head">
+          <span className="logo" aria-hidden="true">C</span>
+          <strong className="brand label">Console</strong>
+        </div>
+        <button
+          className="collapse-btn"
+          onClick={toggle}
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-expanded={!collapsed}
+        >
+          <Icon name={collapsed ? "expand" : "collapse"} />
+        </button>
+        <nav className="side-nav">
+          {links
+            .filter((l) => l.show)
+            .map((l) => (
+              <NavLink key={l.to} to={l.to} end={l.to === "/"} data-label={l.label} aria-label={l.label}>
+                <Icon name={l.icon} />
+                <span className="label">{l.label}</span>
+              </NavLink>
+            ))}
+        </nav>
+        <nav className="side-nav side-foot">
+          <NavLink to="/settings" data-label="Settings" aria-label="Settings">
+            <Icon name="settings" />
+            <span className="label">Settings</span>
+          </NavLink>
+        </nav>
+      </aside>
+      <main>
+        <header className="topbar">
+          <AccountIsland me={me} onLogout={logout} />
+        </header>
+        <Routes>
+          <Route path="/" element={<Overview />} />
+          <Route path="/inventory" element={<Inventory />} />
+          <Route path="/sources" element={<Sources canRun={me.roles.includes("operator")} />} />
+          <Route
+            path="/audit"
+            element={me.roles.includes("admin") ? <Audit /> : <Navigate to="/" replace />}
+          />
+          <Route
+            path="/settings"
+            element={<Settings me={me} collapsed={collapsed} onToggleSidebar={toggle} />}
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+    </div>
+  );
+}
