@@ -31,11 +31,17 @@ export function Overview() {
     <>
       <ErrorNote error={error} />
       {stale.length > 0 && (
-        <p className="banner">
-          Data may be out of date:{" "}
-          {stale.map((s) => `${s.source} (${s.status}, ${ago(s.age_seconds)})`).join(" · ")}.{" "}
+        <div className="banner">
+          Data may be out of date:
+          <ul className="banner-list">
+            {stale.map((s) => (
+              <li key={s.source}>
+                {s.source} ({s.status}, {ago(s.age_seconds)})
+              </li>
+            ))}
+          </ul>
           <Link to="/sources">See sources</Link>
-        </p>
+        </div>
       )}
 
       <h2>Environments</h2>
@@ -45,10 +51,10 @@ export function Overview() {
             <div className="card-title">{e.env}</div>
             <div className="big">{e.total}</div>
             <div className="counts">
-              <span><HealthDot health="ok" /> {e.ok}</span>
-              <span><HealthDot health="warn" /> {e.warn}</span>
-              <span><HealthDot health="down" /> {e.down}</span>
-              <span><HealthDot health="unknown" /> {e.unknown}</span>
+              <span className="count"><HealthDot health="ok" /> {e.ok} ok</span>
+              <span className="count"><HealthDot health="warn" /> {e.warn} warn</span>
+              <span className="count"><HealthDot health="down" /> {e.down} down</span>
+              <span className="count"><HealthDot health="unknown" /> {e.unknown} unknown</span>
             </div>
           </Link>
         ))}
@@ -59,45 +65,49 @@ export function Overview() {
       {data.alerts.length === 0 ? (
         <p className="muted">No alerts firing.</p>
       ) : (
-        <table>
-          <thead>
-            <tr><th></th><th>Alert</th><th>Instance</th><th>Severity</th><th>Env</th></tr>
-          </thead>
-          <tbody>
-            {data.alerts.map((a) => (
-              <tr key={a.id}>
-                <td><HealthDot health={a.health} /></td>
-                <td>{a.name}</td>
-                <td>{String(a.attributes.instance ?? "")}</td>
-                <td>{String(a.attributes.severity ?? "")}</td>
-                <td>{a.env}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr><th></th><th>Alert</th><th>Instance</th><th>Severity</th><th>Env</th></tr>
+            </thead>
+            <tbody>
+              {data.alerts.map((a) => (
+                <tr key={a.id}>
+                  <td><HealthDot health={a.health} /></td>
+                  <td>{a.name}</td>
+                  <td>{String(a.attributes.instance ?? "")}</td>
+                  <td>{String(a.attributes.severity ?? "")}</td>
+                  <td>{a.env}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
 
       <h2>Needs attention ({data.problems.length})</h2>
       {data.problems.length === 0 ? (
         <p className="muted">Everything reports healthy.</p>
       ) : (
-        <table>
-          <thead>
-            <tr><th></th><th>Name</th><th>Type</th><th>State</th><th>Env</th><th>Region</th></tr>
-          </thead>
-          <tbody>
-            {data.problems.map((r) => (
-              <tr key={r.id}>
-                <td><HealthDot health={r.health} /></td>
-                <td>{r.name}</td>
-                <td><KindLabel kind={r.kind} /></td>
-                <td>{r.state}</td>
-                <td><EnvCell r={r} /></td>
-                <td>{r.region}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr><th></th><th>Name</th><th>Type</th><th>State</th><th>Env</th><th>Region</th></tr>
+            </thead>
+            <tbody>
+              {data.problems.map((r) => (
+                <tr key={r.id}>
+                  <td><HealthDot health={r.health} /></td>
+                  <td>{r.name}</td>
+                  <td><KindLabel kind={r.kind} /></td>
+                  <td>{r.state}</td>
+                  <td><EnvCell r={r} /></td>
+                  <td className="nowrap">{r.region}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </>
   );

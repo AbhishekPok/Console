@@ -63,6 +63,45 @@ export interface AuditRow {
   detail: Record<string, unknown>;
 }
 
+export type ActionsMode = "off" | "dry_run" | "live";
+
+export interface ActionDef {
+  key: string;
+  label: string;
+  kinds: string[];
+  description: string;
+}
+
+export interface Catalogue {
+  mode: ActionsMode;
+  actions: ActionDef[];
+}
+
+export type RequestStatus = "pending" | "running" | "rejected" | "cancelled" | "expired" | "succeeded" | "failed";
+
+export interface ActionRequest {
+  id: number;
+  action: string;
+  resource_id: number;
+  target: { source: string; kind: string; external_id: string; name: string; region: string; env: string };
+  reason: string;
+  requested_by: string;
+  requested_at: string;
+  expires_at: string;
+  status: RequestStatus;
+  decided_by: string;
+  decided_at: string | null;
+  decision_note: string;
+  mode: ActionsMode;
+  result: string;
+}
+
+export interface AuthConfig {
+  github: boolean;
+  dev_login: boolean;
+  dev_users: string[];
+}
+
 export class HttpError extends Error {
   constructor(
     public status: number,
@@ -86,10 +125,18 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+function post<T>(path: string, body?: unknown): Promise<T> {
+  return request<T>(path, {
+    method: "POST",
+    headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+}
+
 export const api = {
   me: () => request<Me>("/api/me"),
-  authConfig: () => request<{ github: boolean; dev_login: boolean }>("/auth/config"),
-  devLogin: () => request<{ login: string }>("/auth/dev-login", { method: "POST" }),
+  authConfig: () => request<AuthConfig>("/auth/config"),
+  devLogin: (login?: string) => post<{ login: string }>("/auth/dev-login", login ? { login } : undefined),
   logout: () => request<{ ok: boolean }>("/auth/logout", { method: "POST" }),
   summary: () => request<Summary>("/api/summary"),
   resources: (params: Record<string, string>) =>
@@ -101,7 +148,22 @@ export const api = {
       { method: "POST" },
     ),
   audit: () => request<AuditRow[]>("/api/audit"),
+  catalogue: () => request<Catalogue>("/api/actions/catalogue"),
+  actionRequests: (status: "all" | "pending" | "history" = "all") =>
+    request<ActionRequest[]>(`/api/actions?status=${status}`),
+  requestAction: (body: { resource_id: number; action: string; reason: string; expires_minutes: number }) =>
+    post<ActionRequest>("/api/actions", body),
+  approve: (id: number) => post<ActionRequest>(`/api/actions/${id}/approve`),
+  reject: (id: number, note: string) => post<ActionRequest>(`/api/actions/${id}/reject`, { note }),
+  cancel: (id: number) => post<ActionRequest>(`/api/actions/${id}/cancel`),
 };
+
+export function until(iso: string): string {
+  const s = Math.round((new Date(iso).getTime() - Date.now()) / 1000);
+  if (s <= 0) return "expired";
+  if (s < 3600) return `${Math.max(1, Math.floor(s / 60))} min left`;
+  return `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min left`;
+}
 
 export function ago(seconds: number | null): string {
   if (seconds === null) return "never";

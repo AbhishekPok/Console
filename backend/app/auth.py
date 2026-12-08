@@ -12,6 +12,7 @@ from urllib.parse import urlencode
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import RedirectResponse
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
@@ -139,17 +140,24 @@ async def callback(
     return RedirectResponse(settings.frontend_url, status_code=302)
 
 
+class DevLogin(BaseModel):
+    login: str = ""
+
+
 @router.post("/dev-login")
 def dev_login(
     request: Request,
     settings: Annotated[Settings, Depends(get_settings)],
     db: Annotated[Session, Depends(get_db)],
+    body: DevLogin | None = None,
 ) -> dict:
+    """Development only. Logs in as CONSOLE_DEV_LOGIN_USER, or as another allowed login, so two-person
+    approval can be tried on one machine. Refused in production (404)."""
     if settings.env != "development" or not settings.dev_login_user:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not found")
-    login_name = settings.dev_login_user.lower()
+    login_name = ((body.login if body else "") or settings.dev_login_user).lower()
     if not settings.roles_for(login_name):
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "dev login user has no roles")
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "that login is not allowed")
     request.session.clear()
     request.session["login"] = login_name
     _audit(db, login_name, "login", "auth", via="dev-login")
@@ -165,7 +173,9 @@ def logout(request: Request) -> dict:
 @router.get("/config")
 def auth_config(settings: Annotated[Settings, Depends(get_settings)]) -> dict:
     """What the login page may offer. Never exposes secrets."""
+    dev = settings.env == "development" and bool(settings.dev_login_user)
     return {
         "github": bool(settings.github_client_id),
-        "dev_login": settings.env == "development" and bool(settings.dev_login_user),
+        "dev_login": dev,
+        "dev_users": sorted(settings.role_assignments) if dev else [],
     }

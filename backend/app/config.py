@@ -50,6 +50,14 @@ class Settings(BaseSettings):
         }
     )
 
+    # Write actions (G9, G15): every action waits for a second person's approval.
+    #   off      - nothing can be requested
+    #   dry_run  - approvals run, but AWS is only asked whether the action *would* be allowed (default)
+    #   live     - the action is really performed, with the separate actions role
+    actions_mode: Literal["off", "dry_run", "live"] = "dry_run"
+    # AWS profile for write actions (role ef-console-actions). Never the read profile.
+    aws_actions_profile: str = ""
+
     # Collector intervals in seconds.
     collector_intervals: dict[str, int] = Field(default_factory=lambda: dict(DEFAULT_INTERVALS))
     run_scheduler: bool = True
@@ -60,6 +68,8 @@ class Settings(BaseSettings):
             unknown = set(roles) - set(ROLES)
             if unknown:
                 raise ValueError(f"unknown roles for {login}: {sorted(unknown)}")
+        if self.actions_mode == "live" and not self.aws_actions_profile:
+            raise ValueError("CONSOLE_ACTIONS_MODE=live needs CONSOLE_AWS_ACTIONS_PROFILE (the actions role)")
         if self.env == "production":
             if self.session_secret == DEV_SESSION_SECRET or len(self.session_secret) < 32:
                 raise ValueError("CONSOLE_SESSION_SECRET must be set to at least 32 characters in production")
