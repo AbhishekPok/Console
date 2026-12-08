@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
-from app import actions_api, api, auth
+from app import actions_api, api, auth, plans_api
 from app.config import Settings, get_settings
 from app.db import init_engine
 from app.scheduler import start_scheduler
@@ -42,6 +42,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(auth.router)
     app.include_router(api.router)
     app.include_router(actions_api.router)
+    app.include_router(plans_api.router)
 
     @app.get("/healthz", include_in_schema=False)
     def healthz() -> dict:

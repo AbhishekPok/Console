@@ -96,6 +96,20 @@ export interface ActionRequest {
   result: string;
 }
 
+export interface PlanSummary {
+  id: number;
+  title: string;
+  version: number;
+  created_by: string;
+  created_at: string;
+  updated_by: string;
+  updated_at: string;
+}
+
+export interface Plan extends PlanSummary {
+  body: string;
+}
+
 export interface AuthConfig {
   github: boolean;
   dev_login: boolean;
@@ -156,6 +170,27 @@ export const api = {
   approve: (id: number) => post<ActionRequest>(`/api/actions/${id}/approve`),
   reject: (id: number, note: string) => post<ActionRequest>(`/api/actions/${id}/reject`, { note }),
   cancel: (id: number) => post<ActionRequest>(`/api/actions/${id}/cancel`),
+  plans: () => request<PlanSummary[]>("/api/plans"),
+  plan: (id: number) => request<Plan>(`/api/plans/${id}`),
+  createPlan: (body: { title: string; body: string }) => post<Plan>("/api/plans", body),
+  savePlan: (id: number, body: { title: string; body: string; version: number }) =>
+    request<Plan>(`/api/plans/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }),
+  deletePlan: async (id: number) => {
+    const res = await fetch(`/api/plans/${id}`, { method: "DELETE", credentials: "same-origin" });
+    if (!res.ok) {
+      let detail = res.statusText;
+      try {
+        detail = (await res.json()).detail ?? detail;
+      } catch {
+        /* not JSON */
+      }
+      throw new HttpError(res.status, detail);
+    }
+  },
 };
 
 export function until(iso: string): string {

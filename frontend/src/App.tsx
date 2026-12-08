@@ -8,6 +8,8 @@ import { Sources } from "./pages/Sources";
 import { Audit } from "./pages/Audit";
 import { Settings } from "./pages/Settings";
 import { Actions } from "./pages/Actions";
+import { Architecture } from "./pages/Architecture";
+import { Plans } from "./pages/Plans";
 import { AccountIsland } from "./AccountIsland";
 import { Icon } from "./icons";
 
@@ -63,12 +65,24 @@ export function App() {
       return !c;
     });
 
-  const links = [
-    { to: "/", label: "Overview", icon: "overview" as const, show: true },
-    { to: "/inventory", label: "Inventory", icon: "inventory" as const, show: true },
-    { to: "/sources", label: "Sources", icon: "sources" as const, show: true },
-    { to: "/actions", label: "Actions", icon: "actions" as const, show: true, badge: waiting },
-    { to: "/audit", label: "Audit", icon: "audit" as const, show: me.roles.includes("admin") },
+  type NavItem = { to: string; label: string; icon: Parameters<typeof Icon>[0]["name"]; show: boolean; badge?: number };
+  const groups: { title?: string; links: NavItem[] }[] = [
+    { links: [{ to: "/", label: "Overview", icon: "overview", show: true }] },
+    {
+      title: "Infrastructure",
+      links: [
+        { to: "/architecture", label: "Architecture", icon: "architecture", show: true },
+        { to: "/plans", label: "Plans", icon: "plans", show: true },
+        { to: "/inventory", label: "Inventory", icon: "inventory", show: true },
+      ],
+    },
+    {
+      links: [
+        { to: "/sources", label: "Sources", icon: "sources", show: true },
+        { to: "/actions", label: "Actions", icon: "actions", show: true, badge: waiting },
+        { to: "/audit", label: "Audit", icon: "audit", show: me.roles.includes("admin") },
+      ],
+    },
   ];
 
   return (
@@ -87,19 +101,24 @@ export function App() {
           <Icon name={collapsed ? "expand" : "collapse"} />
         </button>
         <nav className="side-nav">
-          {links
-            .filter((l) => l.show)
-            .map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.to === "/"} data-label={l.label} aria-label={l.label}>
-                <Icon name={l.icon} />
-                <span className="label">{l.label}</span>
-                {"badge" in l && l.badge ? (
-                  <span className="badge" aria-label={`${l.badge} waiting`}>
-                    {l.badge}
-                  </span>
-                ) : null}
-              </NavLink>
-            ))}
+          {groups.map((g, i) => (
+            <div key={i} className="side-group" {...(g.title ? { role: "group", "aria-label": g.title } : {})}>
+              {g.title && <span className="side-group-title label">{g.title}</span>}
+              {g.links
+                .filter((l) => l.show)
+                .map((l) => (
+                  <NavLink key={l.to} to={l.to} end={l.to === "/"} data-label={l.label} aria-label={l.label}>
+                    <Icon name={l.icon} />
+                    <span className="label">{l.label}</span>
+                    {l.badge ? (
+                      <span className="badge" aria-label={`${l.badge} waiting`}>
+                        {l.badge}
+                      </span>
+                    ) : null}
+                  </NavLink>
+                ))}
+            </div>
+          ))}
         </nav>
         <nav className="side-nav side-foot">
           <NavLink to="/settings" data-label="Settings" aria-label="Settings">
@@ -114,6 +133,8 @@ export function App() {
         </header>
         <Routes>
           <Route path="/" element={<Overview />} />
+          <Route path="/architecture" element={<Architecture canRequest={me.roles.includes("operator")} />} />
+          <Route path="/plans" element={<Plans me={me} />} />
           <Route path="/inventory" element={<Inventory canRequest={me.roles.includes("operator")} />} />
           <Route path="/actions" element={<Actions me={me} />} />
           <Route path="/sources" element={<Sources canRun={me.roles.includes("operator")} />} />

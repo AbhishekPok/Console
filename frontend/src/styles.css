@@ -1,6 +1,7 @@
 /* Hallmark · checked: 2026-12-08 · genre: modern-minimal (inferred) · shape: app screen
  * floor: 0 FAIL · fixed: 10a, 26b, 27, 34, 39a, 48, 56, 63, 64, 67, F3, F24 · spacing: 4px scale
  * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · answered F7 · tab and logout pills are controls · account island and role chip kept from v1 */
 
 @font-face {
   font-family: "Inter";
@@ -19,7 +20,7 @@
   --card: #ffffff;
   --surface: #ffffff;
   --soft: #f5f5f6;
-  --press: var(--press);
+  --press: #e9eaec;
   --ink: #0b0b0c;
   --on-ink: #ffffff;
   --mute: #63666c;
@@ -29,16 +30,31 @@
   --bar-ink: #f4f4f5;
   --bar-mute: #8b8d93;
   --bar-hover: #1d1e21;
-  --bar-line: var(--bar-line);
+  --bar-line: #2c2d31;
   --ok: #2f9e44;
   --warn: #e8a317;
   --down: #e03131;
-  --down-strong: var(--down-strong);
+  --down-strong: #c92a2a;
   --accent: #0b0b0c;
   --scrim: rgb(11 11 12 / 0.45);
   --shadow-sm: 0 2px 8px rgb(0 0 0 / 0.15);
   --shadow-md: 0 6px 20px rgb(0 0 0 / 0.14);
   --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.25);
+  /* architecture diagrams: the infrastructure map's own palette, and its orange for picked parts */
+  --fig-bg: #e9eaec;
+  --fig-card: #ffffff;
+  --fig-ink: #111214;
+  --fig-mute: #5d6168;
+  --fig-line: #c9ccd1;
+  --fig-tint: #f4f5f6;
+  --fig-hd: #dfe1e4;
+  --fig-hdl: #fbe3d6;
+  --fig-acc: #ff4f00;
+  --fig-accs: #c73d00;
+  --fig-on-acc: #ffffff;
+  --fig-hit: rgb(255 79 0 / 0.06);
+  --fig-hit-on: rgb(255 79 0 / 0.1);
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
   --side-w: 216px;
   --side-w-collapsed: 68px;
   font: 15px/1.5 var(--font-body);
@@ -262,3 +278,166 @@ td.actions-col .pending-chip { margin-right: 8px; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .button:active:not(:disabled) { transform: none; }
 }
+
+/* sidebar groups: a small heading over related links; a hairline when collapsed */
+.side-group { display: flex; flex-direction: column; gap: 4px; }
+.side-group + .side-group { margin-top: 12px; }
+.side-group-title { padding: 0 12px 4px; font-size: 13px; font-weight: 500; color: var(--bar-mute); }
+.collapsed .side-group { align-items: center; }
+.collapsed .side-group + .side-group { padding-top: 12px; border-top: 1px solid var(--bar-hover); }
+
+/* architecture: diagram tabs */
+.arch-lede { margin: -4px 0 16px; max-width: 72ch; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tab { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); cursor: pointer; }
+.tab:hover { border-color: var(--ink); }
+.tab.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.arch { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .arch { grid-template-columns: minmax(0, 1fr); } }
+.arch-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--fig-bg); }
+.arch-figure { position: relative; margin: 0; min-width: 1100px; }
+.arch-svg > svg, .arch-hits { display: block; width: 100%; height: auto; }
+.arch-hits { position: absolute; inset: 0; height: 100%; }
+
+/* clickable parts: invisible until hovered, focused or chosen */
+.hit { fill: transparent; stroke: transparent; stroke-width: 2.5; cursor: pointer; outline: none; }
+.hit:hover { fill: var(--fig-hit); stroke: var(--fig-acc); }
+.hit:focus-visible { stroke: var(--ink); stroke-width: 3; }
+.hit.on { fill: var(--fig-hit-on); stroke: var(--fig-acc); stroke-width: 3; }
+
+.arch-panel { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto;
+  border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--card); }
+@media (max-width: 1100px) { .arch-panel { position: static; max-height: none; } }
+.arch-panel h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.arch-panel h4 { margin: 20px 0 8px; font-size: 13px; color: var(--mute); font-weight: 600; }
+.arch-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.small-top { font-size: 13px; margin: 4px 0 0; }
+.arch-search { width: 100%; margin: 12px 0 8px; }
+.parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.parts button { width: 100%; display: flex; justify-content: space-between; gap: 8px; text-align: left; font: inherit;
+  font-size: 14px; padding: 8px; border: 0; border-radius: 8px; background: transparent; color: var(--ink);
+  cursor: pointer; }
+.parts button:hover { background: var(--soft); }
+.parts button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.live-mark { flex: none; align-self: center; font-size: 11px; color: var(--ok); border: 1px solid var(--ok);
+  border-radius: 999px; padding: 0 8px; }
+.spot-lines { margin: 12px 0 0; padding-left: 20px; font-size: 14px; color: var(--mute); }
+.spot-lines li { margin-bottom: 4px; overflow-wrap: anywhere; }
+.facts { margin: 12px 0 0; display: grid; gap: 8px; }
+.facts div { display: grid; gap: 2px; }
+.facts dt { font-size: 12px; color: var(--mute); }
+.facts dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.live-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.live-list > li { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.live-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.live-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.spot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+.linklike { font: inherit; padding: 0; border: 0; background: none; color: var(--ink); text-decoration: underline;
+  cursor: pointer; }
+
+/* the diagrams' own drawing styles, kept from the infrastructure map page */
+.arch-figure { --bg: var(--fig-bg); --card: var(--fig-card); --ink: var(--fig-ink); --mute: var(--fig-mute);
+  --line: var(--fig-line); --tint: var(--fig-tint); --hd: var(--fig-hd); --hdl: var(--fig-hdl); --acc: var(--fig-acc);
+  --accs: var(--fig-accs); --mono: var(--font-mono); }
+.arch-svg text { font-family: var(--font-body); fill: var(--ink); }
+.arch-svg .pn { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.arch-svg .pt { font-size: 16px; font-weight: 600; }
+.arch-svg .ps { font-size: 12px; fill: var(--mute); }
+.arch-svg .vpc, .arch-svg .lsz { fill: var(--bg); stroke: var(--line); stroke-dasharray: 5 4; }
+.arch-svg .vt { font-size: 12px; fill: var(--mute); }
+.arch-svg .sv { fill: var(--card); stroke: var(--line); }
+.arch-svg .sh { fill: var(--hd); }
+.arch-svg .svb + .sh { fill: var(--hdl); }
+.arch-svg .cf { fill: var(--card); stroke: var(--acc); stroke-width: 1.2; }
+.arch-svg .sn { font-size: 13.5px; font-weight: 600; }
+.arch-svg .sb { font-size: 11px; font-weight: 600; fill: var(--mute); }
+.arch-svg .sm { font-size: 10px; fill: var(--mute); font-family: var(--mono); }
+.arch-svg .rh { font-size: 11.5px; font-weight: 500; font-family: var(--mono); }
+.arch-svg .rd { font-size: 10.5px; fill: var(--mute); }
+.arch-svg .rd2 { font-size: 11.2px; fill: var(--mute); }
+.arch-svg .nt { font-size: 10.5px; fill: var(--mute); }
+.arch-svg .st { font-size: 11px; font-family: var(--mono); font-weight: 500; }
+.arch-svg .st-ok { fill: var(--mute); }
+.arch-svg .st-bad { fill: var(--accs); }
+.arch-svg .st-off { fill: var(--mute); opacity: 0.7; }
+.arch-svg .bad { fill: var(--accs) !important; }
+.arch-svg .dim { opacity: 0.62; }
+.arch-svg .pl { stroke: var(--ink); stroke-width: 1; fill: none; }
+.arch-svg .pl-prod { fill: var(--ink); }
+.arch-svg .plt-prod { fill: var(--card); }
+.arch-svg .pl-beta { fill: var(--hd); stroke: var(--hd); }
+.arch-svg .pl-ops { stroke: var(--mute); }
+.arch-svg .pl-legacy { stroke: var(--mute); stroke-dasharray: 2 2; }
+.arch-svg .pl-off { stroke: var(--line); }
+.arch-svg .plt-off { fill: var(--mute); }
+.arch-svg .pl-dead { stroke: var(--accs); }
+.arch-svg .plt-dead { fill: var(--accs); }
+.arch-svg .plt { font-size: 9.5px; font-weight: 600; letter-spacing: 0.02em; }
+.arch-svg .e { fill: none; stroke: var(--acc); stroke-width: 1.8; stroke-linejoin: round; }
+.arch-svg .e-dash { stroke-dasharray: 6 4; stroke-width: 1.5; }
+.arch-svg .e-mon { fill: none; stroke: var(--mute); stroke-width: 1.5; stroke-dasharray: 2 4; stroke-linecap: round; }
+.arch-svg .e-mon-dot { fill: var(--mute); }
+.arch-svg .pn-mon { stroke-dasharray: 8 5; }
+.arch-svg .lb { fill: var(--card); }
+.arch-svg .el { font-size: 11px; fill: var(--ink); }
+.arch-svg .nb { fill: var(--acc); }
+.arch-svg .nbt { fill: var(--fig-on-acc) !important; font-size: 11px; font-weight: 600; }
+.arch-svg .ah { fill: var(--acc); }
+.arch-svg .rh2 { font-size: 11.5px; font-weight: 500; }
+.arch-svg .svend { stroke: var(--ink); }
+
+/* the architecture page uses the full width: its diagrams are wide */
+main:has(.arch), main:has(.plans) { max-width: none; }
+
+/* the selected part's live row: its facts as short separate items */
+.live-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.ext-link { display: inline-flex; align-items: center; gap: 4px; }
+.ext-link .icon { width: 14px; height: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0; }
+
+/* plans: list | editor + live diagram */
+.plans { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+.plan-list { border: 1px solid var(--line); border-radius: 12px; padding: 12px; position: sticky; top: 16px; }
+.plan-new { width: 100%; margin-bottom: 12px; }
+.plan-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.plan-list li > button { width: 100%; display: grid; gap: 2px; text-align: left; font: inherit; padding: 8px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.plan-list li > button:hover { background: var(--soft); }
+.plan-list li > button.on { background: var(--ink); color: var(--on-ink); }
+.plan-list li > button.on .plan-list-meta { color: var(--bar-mute); }
+.plan-list li > button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.plan-list-title { font-weight: 500; overflow-wrap: anywhere; }
+.plan-list-meta { font-size: 12px; }
+.plan-work { min-width: 0; }
+.plan-empty { border: 1px dashed var(--line); border-radius: 12px; padding: 24px; }
+.plan-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.plan-title { flex: 1 1 280px; font-size: 17px; font-weight: 600; }
+.plan-buttons { display: flex; gap: 8px; }
+.unsaved { color: var(--warn); font-weight: 600; }
+.plan-note { margin-bottom: 8px; }
+.plan-grid { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 16px; margin-top: 16px;
+  align-items: start; }
+@media (max-width: 1200px) { .plan-grid { grid-template-columns: minmax(0, 1fr); } }
+.plan-editor { display: grid; gap: 8px; }
+.plan-editor-bar { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.plan-text { width: 100%; min-height: 460px; font: 13px/20px ui-monospace, "SF Mono", Menlo, monospace;
+  tab-size: 2; white-space: pre; }
+.plan-warnings { margin: 0; padding: 8px 12px 8px 28px; font-size: 13px; border-radius: 8px;
+  background: color-mix(in srgb, var(--warn) 12%, var(--bg)); border: 1px solid var(--warn); }
+.plan-help { font-size: 13px; }
+.plan-help td { padding: 6px 10px; }
+.plan-help code { font-size: 12px; white-space: nowrap; }
+.plan-preview-bar { font-size: 13px; margin-bottom: 8px; }
+.plan-canvas { min-height: 200px; }
+.plan-figure { min-width: 0; width: max-content; }
+.plan-figure svg { display: block; }
+.plan-box { cursor: pointer; outline: none; }
+.plan-box:hover > rect:first-child { stroke: #ff4f00; }
+.plan-box:focus-visible > rect:first-child { stroke: var(--ink); stroke-width: 2.5; }
+.plan-box.on > rect:first-child { stroke: #ff4f00; stroke-width: 2.5; }
+.arch-svg .pf { font-size: 11.5px; font-weight: 500; fill: var(--ink); }

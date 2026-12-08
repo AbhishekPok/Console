@@ -1,0 +1,314 @@
+<svg viewBox="0 0 1600 1506" data-fig="map" role="img" aria-label="EasyFiling infrastructure in three environment sections. Production on top: Cloudflare in front of 2 EC2 hosts (the new one runs every app, the old one only the blog), RDS, SQS and S3 in us-east-1, with numbered request flows. Monitoring in the middle: the infrawatch host watching all environments. Staging bottom left: no running staging environment, the unused staging database and the plan. Dev / Beta bottom right: ef-beta-01 in ap-south-1.">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker>
+<marker id="ah-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker>
+</defs>
+<rect x="20" y="20" width="230" height="250" rx="10" class="sv sx"/>
+<text x="36" y="46" class="sn" text-anchor="start">Who reaches it</text>
+<text x="36" y="76" class="rh" text-anchor="start">Website visitors</text>
+<text x="36" y="92" class="rd" text-anchor="start">easyfiling.com</text>
+<text x="36" y="122" class="rh" text-anchor="start">Customers (app)</text>
+<text x="36" y="138" class="rd" text-anchor="start">app.easyfiling.com</text>
+<text x="36" y="168" class="rh" text-anchor="start">Team / admins</text>
+<text x="36" y="184" class="rd" text-anchor="start">SSM · SSH · dashboards</text>
+<text x="36" y="214" class="rh" text-anchor="start">GitHub Actions</text>
+<text x="36" y="230" class="rd" text-anchor="start">EasyFiling-Inc repos</text>
+<rect x="20" y="290" width="230" height="560" rx="10" class="sv cf"/>
+<text x="36" y="316" class="sn" text-anchor="start">Cloudflare DNS</text>
+<text x="36" y="334" class="sm" text-anchor="start">zones easyfiling.com + .us</text>
+<text x="36" y="350" class="sm" text-anchor="start">NS ali / lou.ns.cloudflare.com</text>
+<text x="36" y="380" class="rh" text-anchor="start">Proxied (orange cloud)</text>
+<text x="36" y="400" class="rd2" text-anchor="start">easyfiling.com, www</text>
+<text x="36" y="418" class="rd2" text-anchor="start">site-api.easyfiling.com</text>
+<text x="36" y="436" class="rd2" text-anchor="start">app.easyfiling.com</text>
+<text x="36" y="454" class="rd2" text-anchor="start">assistant.easyfiling.com</text>
+<text x="36" y="472" class="rd2 bad" text-anchor="start">api-staging.easyfiling.com  525</text>
+<text x="36" y="490" class="rd2" text-anchor="start">beta-assistant.easyfiling.com</text>
+<text x="36" y="508" class="rd2" text-anchor="start">easyfiling.us → 301 .com</text>
+<text x="36" y="526" class="rd2" text-anchor="start">app/beta.easyfiling.us → 301</text>
+<text x="36" y="544" class="rd2 bad" text-anchor="start">demo.easyfiling.us  503</text>
+<text x="36" y="576" class="rh" text-anchor="start">DNS-only (grey cloud)</text>
+<text x="36" y="594" class="rd2" text-anchor="start">every other hostname resolves</text>
+<text x="36" y="612" class="rd2" text-anchor="start">straight to the server it is</text>
+<text x="36" y="630" class="rd2" text-anchor="start">listed under on this map</text>
+<text x="36" y="660" class="rh" text-anchor="start">Mail</text>
+<text x="36" y="678" class="rd2" text-anchor="start">MX easyfiling.com → Google</text>
+<text x="36" y="696" class="rd2" text-anchor="start">Workspace (smtp.google.com)</text>
+<text x="36" y="714" class="rd2" text-anchor="start">App mail out: ZeptoMail SMTP</text>
+<text x="36" y="744" class="rh" text-anchor="start">Origin TLS</text>
+<text x="36" y="762" class="rd2" text-anchor="start">new EC2 uses CF Origin cert +</text>
+<text x="36" y="780" class="rd2" text-anchor="start">authenticated origin pulls;</text>
+<text x="36" y="798" class="rd2" text-anchor="start">other boxes use Let&#x27;s Encrypt</text>
+<rect x="280" y="20" width="1300" height="514" rx="16" class="pn pn-prod"/><text x="298" y="48" class="pt">PRODUCTION  ·  AWS us-east-1 (N. Virginia)</text><text x="1562" y="48" class="ps" text-anchor="end">account 373236352751 · profile easyfiling</text>
+<rect x="296" y="52" width="880" height="466" rx="12" class="vpc"/><text x="312" y="72" class="vt">VPC vpc-00b6eb14d4bd4efae · 172.31.0.0/16 · EC2 + RDS</text>
+<rect x="312" y="86" width="400" height="416" rx="10" class="sv sve"/>
+<path d="M312 96 a10 10 0 0 1 10 -10 h380 a10 10 0 0 1 10 10 v54 h-400 z" class="sh"/>
+<text x="326" y="108" class="sn" text-anchor="start">EasyFilingNew · ef-app-prod-01</text>
+<text x="698" y="108" class="sb" text-anchor="end">EC2</text>
+<text x="326" y="128" class="sm" text-anchor="start">i-0f92302a5d772156b · t4g.large · arm64 · us-east-1a</text>
+<text x="326" y="142" class="sm" text-anchor="start">EIP 44.195.254.81 · private 172.31.8.104</text>
+<rect x="324" y="163" width="50" height="17" rx="4" class="pl pl-prod"/>
+<text x="349.0" y="175.5" class="plt plt-prod" text-anchor="middle">PROD</text>
+<text x="382" y="176" class="rh" text-anchor="start">api.easyfiling.com</text>
+<text x="382" y="190" class="rd" text-anchor="start">LIVE Laravel API php8.3 · main 1de9503 · since 8 Dec</text>
+<text x="698" y="176" class="st st-ok" text-anchor="end">200</text>
+<rect x="324" y="197" width="50" height="17" rx="4" class="pl pl-prod"/>
+<text x="349.0" y="209.5" class="plt plt-prod" text-anchor="middle">PROD</text>
+<text x="382" y="210" class="rh" text-anchor="start">laravel-queue + scheduler.timer</text>
+<text x="382" y="224" class="rd" text-anchor="start">systemd workers · moved from the old host 8 Dec</text>
+<text x="698" y="210" class="st st-ok" text-anchor="end">up</text>
+<rect x="324" y="231" width="50" height="17" rx="4" class="pl pl-prod"/>
+<text x="349.0" y="243.5" class="plt plt-prod" text-anchor="middle">PROD</text>
+<text x="382" y="244" class="rh" text-anchor="start">dev-api.easyfiling.us  (alias)</text>
+<text x="382" y="258" class="rd" text-anchor="start">same API · old name, until its DNS is removed</text>
+<text x="698" y="244" class="st st-ok" text-anchor="end">200</text>
+<rect x="324" y="265" width="50" height="17" rx="4" class="pl pl-prod"/>
+<text x="349.0" y="277.5" class="plt plt-prod" text-anchor="middle">PROD</text>
+<text x="382" y="278" class="rh" text-anchor="start">docs-ai.easyfiling.com</text>
+<text x="382" y="292" class="rd" text-anchor="start">docs-ai :5000 · release 662560b (CI) · pg · SQS (role)</text>
+<text x="698" y="278" class="st st-ok" text-anchor="end">200</text>
+<rect x="324" y="299" width="50" height="17" rx="4" class="pl pl-prod"/>
+<text x="349.0" y="311.5" class="plt plt-prod" text-anchor="middle">PROD</text>
+<text x="382" y="312" class="rh" text-anchor="start">voice.easyfiling.com</text>
+<text x="382" y="326" class="rd" text-anchor="start">easyvoice :4200 · release 83ae907 (CI) · MariaDB</text>
+<text x="698" y="312" class="st st-ok" text-anchor="end">200</text>
+<rect x="324" y="333" width="50" height="17" rx="4" class="pl pl-prod"/>
+<text x="349.0" y="345.5" class="plt plt-prod" text-anchor="middle">PROD</text>
+<text x="382" y="346" class="rh" text-anchor="start">easyfiling.com  (CF)</text>
+<text x="382" y="360" class="rd" text-anchor="start">landing Next.js :3100 · /blog → old host WP</text>
+<text x="698" y="346" class="st st-ok" text-anchor="end">200</text>
+<rect x="324" y="367" width="50" height="17" rx="4" class="pl pl-prod"/>
+<text x="349.0" y="379.5" class="plt plt-prod" text-anchor="middle">PROD</text>
+<text x="382" y="380" class="rh" text-anchor="start">site-api.easyfiling.com  (CF)</text>
+<text x="382" y="394" class="rd" text-anchor="start">landing API Nest :4000 · Postgres docker :5433</text>
+<text x="698" y="380" class="st st-ok" text-anchor="end">200</text>
+<rect x="324" y="401" width="50" height="17" rx="4" class="pl pl-prod"/>
+<text x="349.0" y="413.5" class="plt plt-prod" text-anchor="middle">PROD</text>
+<text x="382" y="414" class="rh" text-anchor="start">app.easyfiling.com  (CF)</text>
+<text x="382" y="428" class="rd" text-anchor="start">frontnew :3000 · c44ca23 · calls api.easyfiling.com</text>
+<text x="698" y="414" class="st st-ok" text-anchor="end">307</text>
+<rect x="324" y="435" width="50" height="17" rx="4" class="pl pl-prod"/>
+<text x="349.0" y="447.5" class="plt plt-prod" text-anchor="middle">PROD</text>
+<text x="382" y="448" class="rh" text-anchor="start">assistant.easyfiling.com  (CF)</text>
+<text x="382" y="462" class="rd" text-anchor="start">assistant :4300 · Bedrock · core API api.easyfiling.com</text>
+<text x="698" y="448" class="st st-ok" text-anchor="end">200</text>
+<text x="326" y="478" class="nt" text-anchor="start">SSM · IAM role: SQS, S3, Textract, ef_app secret · CI: S3 → EF-Deploy · svcctl</text>
+<rect x="762" y="86" width="400" height="212" rx="10" class="sv sve"/>
+<path d="M762 96 a10 10 0 0 1 10 -10 h380 a10 10 0 0 1 10 10 v54 h-400 z" class="sh"/>
+<text x="776" y="108" class="sn" text-anchor="start">ef-app-old-prod</text>
+<text x="1148" y="108" class="sb" text-anchor="end">EC2</text>
+<text x="776" y="128" class="sm" text-anchor="start">i-06c182dcb726bffe0 · t3a.large · x86_64 · us-east-1a</text>
+<text x="776" y="142" class="sm" text-anchor="start">EIP 44.222.45.80 · private 172.31.12.225</text>
+<rect x="774" y="163" width="50" height="17" rx="4" class="pl pl-prod"/>
+<text x="799.0" y="175.5" class="plt plt-prod" text-anchor="middle">PROD</text>
+<text x="832" y="176" class="rh" text-anchor="start">WordPress blog  /blog</text>
+<text x="832" y="190" class="rd" text-anchor="start">reached only via new host proxy · local MySQL</text>
+<text x="1148" y="176" class="st st-ok" text-anchor="end">200</text>
+<rect x="774" y="197" width="50" height="17" rx="4" class="pl pl-off"/>
+<text x="799.0" y="209.5" class="plt plt-off" text-anchor="middle">OFF</text>
+<text x="832" y="210" class="rh dim" text-anchor="start">dev-api.easyfiling.us bridge</text>
+<text x="832" y="224" class="rd" text-anchor="start">proxies stale-DNS traffic to the new host · remove ~15 Dec</text>
+<text x="1148" y="210" class="st st-off" text-anchor="end">bridge</text>
+<rect x="774" y="231" width="50" height="17" rx="4" class="pl pl-off"/>
+<text x="799.0" y="243.5" class="plt plt-off" text-anchor="middle">OFF</text>
+<text x="832" y="244" class="rh dim" text-anchor="start">API · queue · scheduler</text>
+<text x="832" y="258" class="rd" text-anchor="start">stopped at the 8 Dec cutover · its DB password no longer works</text>
+<text x="1148" y="244" class="st st-off" text-anchor="end">off</text>
+<text x="776" y="274" class="nt" text-anchor="start">SSM · Name tag: ef-app-OLD-COMPROMISED-terminate-2026-08-10</text>
+<rect x="762" y="316" width="400" height="110" rx="10" class="sv sx"/>
+<text x="776" y="338" class="sn" text-anchor="start">RDS easyfiling-prod · MySQL 8.4.8</text>
+<text x="776" y="358" class="rd2" text-anchor="start">db.t3.micro · Single-AZ · us-east-1d · 100 GB · encrypted</text>
+<text x="776" y="375" class="rd2" text-anchor="start">172.31.33.105 · not public · SG allows only the 2 EC2 SGs</text>
+<text x="776" y="392" class="rd2" text-anchor="start">easyfiling_prod ← new-host API as ef_app (pw rotated monthly)</text>
+<text x="776" y="409" class="rd2" text-anchor="start">7-day backups · deletion protection · master pw rotates 7 d</text>
+<rect x="1196" y="52" width="368" height="93" rx="10" class="sv sx"/>
+<text x="1210" y="74" class="sn" text-anchor="start">SQS (us-east-1)</text>
+<text x="1210" y="94" class="rd2" text-anchor="start">easyfiling-formation-worker-prod</text>
+<text x="1210" y="111" class="rd2" text-anchor="start">easyfiling-formation-worker-prod-beta</text>
+<text x="1210" y="128" class="rd2" text-anchor="start">dead-letter-queue  (prod retries 5× → here)</text>
+<rect x="1196" y="157" width="368" height="144" rx="10" class="sv sx"/>
+<text x="1210" y="179" class="sn" text-anchor="start">S3 (11 buckets, all us-east-1)</text>
+<text x="1210" y="199" class="rd2" text-anchor="start">easyfilingdocs · customer documents (prod)</text>
+<text x="1210" y="216" class="rd2" text-anchor="start">easyfilingdocs-dev · beta bookkeeping</text>
+<text x="1210" y="233" class="rd2" text-anchor="start">ef-deploy-artifacts-prod-… · CI build output</text>
+<text x="1210" y="250" class="rd2" text-anchor="start">easyfiling-landing · bylawsdoc · easyfiling-testing</text>
+<text x="1210" y="267" class="rd2" text-anchor="start">ef-migration-… · easyfiling-legacy-quarantine-…</text>
+<text x="1210" y="284" class="rd2" text-anchor="start">logs: cloudtrail · s3-access · vpc-flowlogs</text>
+<rect x="1196" y="313" width="368" height="144" rx="10" class="sv sx"/>
+<text x="1210" y="335" class="sn" text-anchor="start">Other managed pieces</text>
+<text x="1210" y="355" class="rd2" text-anchor="start">ECR main/beta/stage-easyfiling-app (legacy fronts)</text>
+<text x="1210" y="372" class="rd2" text-anchor="start">VPC endpoints: S3 gw · SSM · ssmmessages · Textract</text>
+<text x="1210" y="389" class="rd2" text-anchor="start">Secrets Mgr: RDS master · ef_app (monthly) · zeptomail</text>
+<text x="1210" y="406" class="rd2" text-anchor="start">IAM ef-app-server-role: SQS send+consume, S3, Textract</text>
+<text x="1210" y="423" class="rd2" text-anchor="start">Bedrock (Claude) · assistant prod + beta</text>
+<text x="1210" y="440" class="rd2" text-anchor="start">IAM OIDC roles ef-gha-*-prod for CI deploys</text>
+<rect x="280" y="876" width="470" height="456" rx="16" class="pn pn-stage"/><text x="298" y="904" class="pt">STAGING</text><text x="732" y="904" class="ps" text-anchor="end">nothing running · plan below</text><rect x="766" y="876" width="814" height="456" rx="16" class="pn pn-beta"/><text x="784" y="904" class="pt">DEV / BETA</text><text x="1562" y="904" class="ps" text-anchor="end">ap-south-1 Mumbai</text>
+<rect x="280" y="574" width="1300" height="262" rx="16" class="pn pn-mon"/><text x="298" y="602" class="pt">MONITORING</text><text x="1562" y="602" class="ps" text-anchor="end">shared by all three environments</text>
+<rect x="720.0" y="618" width="420" height="198" rx="10" class="sv svb"/>
+<path d="M720.0 628 a10 10 0 0 1 10 -10 h400 a10 10 0 0 1 10 10 v40 h-420 z" class="sh"/>
+<text x="734.0" y="640" class="sn" text-anchor="start">infrawatch</text>
+<text x="1126.0" y="640" class="sb" text-anchor="end">Lightsail 8 GB</text>
+<text x="734.0" y="660" class="sm" text-anchor="start">large_3_0 · us-east-1a · static 52.202.111.28 · 172.26.2.169</text>
+<rect x="732.0" y="681" width="50" height="17" rx="4" class="pl pl-ops"/>
+<text x="757.0" y="693.5" class="plt plt-ops" text-anchor="middle">OPS</text>
+<text x="790.0" y="694" class="rh" text-anchor="start">sanjay.easyfiling.com</text>
+<text x="790.0" y="708" class="rd" text-anchor="start">Grafana · Prometheus · Loki · blackbox (docker)</text>
+<text x="1126.0" y="694" class="st st-ok" text-anchor="end">302</text>
+<rect x="732.0" y="715" width="50" height="17" rx="4" class="pl pl-ops"/>
+<text x="757.0" y="727.5" class="plt plt-ops" text-anchor="middle">OPS</text>
+<text x="790.0" y="728" class="rh" text-anchor="start">uptime.easyfiling.com</text>
+<text x="790.0" y="742" class="rd" text-anchor="start">Uptime Kuma :3001</text>
+<text x="1126.0" y="728" class="st st-ok" text-anchor="end">302</text>
+<rect x="732.0" y="749" width="50" height="17" rx="4" class="pl pl-ops"/>
+<text x="757.0" y="761.5" class="plt plt-ops" text-anchor="middle">OPS</text>
+<text x="790.0" y="762" class="rh" text-anchor="start">vajra.easyfiling.com</text>
+<text x="790.0" y="776" class="rd" text-anchor="start">SonarQube :9000 (container unhealthy)</text>
+<text x="1126.0" y="762" class="st st-ok" text-anchor="end">200</text>
+<text x="734.0" y="792" class="nt" text-anchor="start">One host watches Production, Staging and Dev / Beta</text>
+<text x="306" y="640" class="rh" text-anchor="start">Metrics</text>
+<text x="306" y="656" class="rd2" text-anchor="start">node_exporter / scrape ports 9100 + 8080 per host</text>
+<text x="306" y="676" class="rh" text-anchor="start">Production</text>
+<text x="306" y="692" class="rd2" text-anchor="start">ef-app-prod-01 · ef-app-old-prod</text>
+<text x="306" y="712" class="rh" text-anchor="start">Staging</text>
+<text x="306" y="728" class="rd2" text-anchor="start">nothing running since 8 Dec</text>
+<text x="306" y="748" class="rh" text-anchor="start">Dev / Beta</text>
+<text x="306" y="764" class="rd2" text-anchor="start">ef-beta-01</text>
+<text x="306" y="784" class="rh" text-anchor="start">Retired 8 Dec</text>
+<text x="306" y="800" class="rd2" text-anchor="start">5 Lightsail boxes deleted (snapshots kept)</text>
+<text x="1172" y="640" class="rh" text-anchor="start">Logs</text>
+<text x="1172" y="656" class="rd2" text-anchor="start">Loki, shipped by promtail</text>
+<text x="1172" y="676" class="rh" text-anchor="start">Probes</text>
+<text x="1172" y="692" class="rd2" text-anchor="start">16 URL checks (blackbox)</text>
+<text x="1172" y="712" class="rh" text-anchor="start">Alerts</text>
+<text x="1172" y="728" class="rd2" text-anchor="start">36 Grafana rules → devops@cloudlaya.com</text>
+<text x="1172" y="748" class="rh" text-anchor="start">Next</text>
+<text x="1172" y="764" class="rd2" text-anchor="start">Slack alerts (planned)</text>
+<text x="1172" y="784" class="rh" text-anchor="start">Access</text>
+<text x="1172" y="800" class="rd2" text-anchor="start">sanjay.easyfiling.com (Grafana login)</text>
+<rect x="296" y="920" width="438" height="76" rx="10" class="sv sx"/>
+<text x="310" y="942" class="sn" text-anchor="start">No staging environment runs today</text>
+<text x="310" y="962" class="rd2" text-anchor="start">the new-host API serves prod since 8 Dec</text>
+<text x="310" y="979" class="rd2" text-anchor="start">stage.books + stage-api .us deleted with Lightsail</text>
+<rect x="296" y="1008" width="438" height="93" rx="10" class="sv sx"/>
+<text x="310" y="1030" class="sn" text-anchor="start">RDS easyfiling-prod · easyfiling_staging</text>
+<text x="310" y="1050" class="rd2" text-anchor="start">same db.t3.micro as prod (shares CPU credits)</text>
+<text x="310" y="1067" class="rd2" text-anchor="start">user ef_stage · copy of prod from early September</text>
+<text x="310" y="1084" class="rd2" text-anchor="start">no app uses it since 8 Dec · real customer data</text>
+<rect x="296" y="1113" width="438" height="93" rx="10" class="sv sx"/>
+<text x="310" y="1135" class="sn" text-anchor="start">Planned staging (see Plan)</text>
+<text x="310" y="1155" class="rd2" text-anchor="start">Terraform copy of prod in a separate account</text>
+<text x="310" y="1172" class="rd2" text-anchor="start">scrubbed data · test-mode Stripe / Plaid / mail</text>
+<text x="310" y="1189" class="rd2" text-anchor="start">then promote, archive the old host</text>
+<rect x="782" y="920" width="440" height="382" rx="10" class="sv sve"/>
+<path d="M782 930 a10 10 0 0 1 10 -10 h420 a10 10 0 0 1 10 10 v54 h-440 z" class="sh"/>
+<text x="796" y="942" class="sn" text-anchor="start">ef-beta-01 · betaserver</text>
+<text x="1208" y="942" class="sb" text-anchor="end">EC2</text>
+<text x="796" y="962" class="sm" text-anchor="start">i-0e24d2b1e2ff3e468 · t4g.medium · arm64 · ap-south-1c</text>
+<text x="796" y="976" class="sm" text-anchor="start">EIP 43.205.48.211 · private 172.31.21.69</text>
+<rect x="794" y="997" width="50" height="17" rx="4" class="pl pl-beta"/>
+<text x="819.0" y="1009.5" class="plt plt-beta" text-anchor="middle">BETA</text>
+<text x="852" y="1010" class="rh" text-anchor="start">beta.easyfiling.com</text>
+<text x="852" y="1024" class="rd" text-anchor="start">frontnew-beta docker :3001 (ECR ap-south-1) · beta 52fa781</text>
+<text x="1208" y="1010" class="st st-ok" text-anchor="end">307</text>
+<rect x="794" y="1031" width="50" height="17" rx="4" class="pl pl-beta"/>
+<text x="819.0" y="1043.5" class="plt plt-beta" text-anchor="middle">BETA</text>
+<text x="852" y="1044" class="rh" text-anchor="start">beta-api.easyfiling.com</text>
+<text x="852" y="1058" class="rd" text-anchor="start">Laravel php8.4 · MySQL docker :3308 · beta-queue + cron</text>
+<text x="1208" y="1044" class="st st-ok" text-anchor="end">200</text>
+<rect x="794" y="1065" width="50" height="17" rx="4" class="pl pl-beta"/>
+<text x="819.0" y="1077.5" class="plt plt-beta" text-anchor="middle">BETA</text>
+<text x="852" y="1078" class="rh" text-anchor="start">beta.docs.easyfiling.com</text>
+<text x="852" y="1092" class="rd" text-anchor="start">docs-ai-beta :5000 · pg docker :5434 · SQS consumer</text>
+<text x="1208" y="1078" class="st st-ok" text-anchor="end">200</text>
+<rect x="794" y="1099" width="50" height="17" rx="4" class="pl pl-beta"/>
+<text x="819.0" y="1111.5" class="plt plt-beta" text-anchor="middle">BETA</text>
+<text x="852" y="1112" class="rh" text-anchor="start">beta.voice.easyfiling.com</text>
+<text x="852" y="1126" class="rd" text-anchor="start">easyvoice-beta :4100 · MariaDB docker :3307</text>
+<text x="1208" y="1112" class="st st-ok" text-anchor="end">200</text>
+<rect x="794" y="1133" width="50" height="17" rx="4" class="pl pl-beta"/>
+<text x="819.0" y="1145.5" class="plt plt-beta" text-anchor="middle">BETA</text>
+<text x="852" y="1146" class="rh" text-anchor="start">beta-books.easyfiling.com</text>
+<text x="852" y="1160" class="rd" text-anchor="start">bookkeeping-api :3005 · pg docker :5435</text>
+<text x="1208" y="1146" class="st st-ok" text-anchor="end">200</text>
+<rect x="794" y="1167" width="50" height="17" rx="4" class="pl pl-beta"/>
+<text x="819.0" y="1179.5" class="plt plt-beta" text-anchor="middle">BETA</text>
+<text x="852" y="1180" class="rh" text-anchor="start">beta-assistant.easyfiling.com  (CF)</text>
+<text x="852" y="1194" class="rd" text-anchor="start">assistant-beta :5002 · host Postgres · Bedrock</text>
+<text x="1208" y="1180" class="st st-ok" text-anchor="end">200</text>
+<rect x="794" y="1201" width="50" height="17" rx="4" class="pl pl-beta"/>
+<text x="819.0" y="1213.5" class="plt plt-beta" text-anchor="middle">BETA</text>
+<text x="852" y="1214" class="rh" text-anchor="start">new.easyfiling.com</text>
+<text x="852" y="1228" class="rd" text-anchor="start">landing-beta Next :3010</text>
+<text x="1208" y="1214" class="st st-ok" text-anchor="end">200</text>
+<rect x="794" y="1235" width="50" height="17" rx="4" class="pl pl-beta"/>
+<text x="819.0" y="1247.5" class="plt plt-beta" text-anchor="middle">BETA</text>
+<text x="852" y="1248" class="rh" text-anchor="start">new-api.easyfiling.com</text>
+<text x="852" y="1262" class="rd" text-anchor="start">landing-beta-api :3015 · Neon Postgres</text>
+<text x="1208" y="1248" class="st st-ok" text-anchor="end">200</text>
+<text x="796" y="1278" class="nt" text-anchor="start">SSH only (not in SSM) · SG 22/80/443 + infrawatch scrape 9100/8080</text>
+<rect x="1238" y="920" width="326" height="76" rx="10" class="sv sx"/>
+<text x="1252" y="942" class="sn" text-anchor="start">ECR ap-south-1</text>
+<text x="1252" y="962" class="rd2" text-anchor="start">beta-easyfiling-app</text>
+<text x="1252" y="979" class="rd2" text-anchor="start">image for beta.easyfiling.com</text>
+<rect x="1238" y="1008" width="326" height="76" rx="10" class="sv sx"/>
+<text x="1252" y="1030" class="sn" text-anchor="start">EC2 &#x27;ECR-ECS Tutorial&#x27;</text>
+<text x="1252" y="1050" class="rd2" text-anchor="start">i-0ccb68c55a40335cc · ap-south-1a</text>
+<text x="1252" y="1067" class="rd2" text-anchor="start">t3.xlarge · STOPPED · no IP</text>
+<polyline points="930.0,618 930.0,534" class="e-mon"/>
+<circle cx="930.0" cy="534" r="3.5" class="e-mon-dot"/>
+<polyline points="780.0,816 780.0,862 515.0,862 515.0,876" class="e-mon"/>
+<circle cx="515.0" cy="876" r="3.5" class="e-mon-dot"/>
+<polyline points="1080.0,816 1080.0,920" class="e-mon"/>
+<circle cx="1080.0" cy="920" r="3.5" class="e-mon-dot"/>
+<rect x="20" y="1356" width="1560" height="130" rx="16" class="pn"/>
+<text x="38" y="1384" class="pt" text-anchor="start">Outside AWS</text>
+<text x="1562" y="1384" class="ps" text-anchor="end">SaaS and third-party hosts the stack talks to</text>
+<rect x="36.0" y="1396" width="182.25" height="72" rx="10" class="sv sx"/>
+<text x="48.0" y="1421" class="rh" text-anchor="start">GitHub</text>
+<text x="48.0" y="1439" class="rd2" text-anchor="start">EasyFiling-Inc · CI/CD</text>
+<rect x="228.25" y="1396" width="182.25" height="72" rx="10" class="sv sx"/>
+<text x="240.25" y="1421" class="rh" text-anchor="start">ZeptoMail</text>
+<text x="240.25" y="1439" class="rd2" text-anchor="start">app SMTP (creds in DB)</text>
+<rect x="420.5" y="1396" width="182.25" height="72" rx="10" class="sv sx"/>
+<text x="432.5" y="1421" class="rh" text-anchor="start">Stripe · Plaid</text>
+<text x="432.5" y="1439" class="rd2" text-anchor="start">live keys in DB config</text>
+<rect x="612.75" y="1396" width="182.25" height="72" rx="10" class="sv sx"/>
+<text x="624.75" y="1421" class="rh" text-anchor="start">Neon Postgres</text>
+<text x="624.75" y="1439" class="rd2" text-anchor="start">landing beta DB</text>
+<rect x="805.0" y="1396" width="182.25" height="72" rx="10" class="sv sx"/>
+<text x="817.0" y="1421" class="rh" text-anchor="start">Google Workspace</text>
+<text x="817.0" y="1439" class="rd2" text-anchor="start">MX for easyfiling.com</text>
+<rect x="997.25" y="1396" width="182.25" height="72" rx="10" class="sv sx"/>
+<text x="1009.25" y="1421" class="rh" text-anchor="start">Crisp</text>
+<text x="1009.25" y="1439" class="rd2" text-anchor="start">status.easyfiling.com</text>
+<rect x="1189.5" y="1396" width="182.25" height="72" rx="10" class="sv sx"/>
+<text x="1201.5" y="1421" class="rh" text-anchor="start">Google Cloud</text>
+<text x="1201.5" y="1439" class="rd2" text-anchor="start">captable.easyfiling.com</text>
+<rect x="1381.75" y="1396" width="182.25" height="72" rx="10" class="sv sx"/>
+<text x="1393.75" y="1421" class="rh" text-anchor="start">Newfold / Bizland</text>
+<text x="1393.75" y="1439" class="rd2" text-anchor="start">easyfilling.com parking</text>
+<polyline points="250,343 312,343" class="e" marker-end="url(#ah)"/>
+<circle cx="281" cy="329" r="10" class="nb"/>
+<text x="281" y="333" class="nbt" text-anchor="middle">1</text>
+<polyline points="1236,52 1236,36 750,36 750,275 712,275" class="e" marker-end="url(#ah)"/>
+<circle cx="880" cy="36" r="10" class="nb"/>
+<text x="880" y="40" class="nbt" text-anchor="middle">8</text>
+<polyline points="712,348 724,348 724,173 762,173" class="e" marker-end="url(#ah)"/>
+<circle cx="724" cy="262.0" r="10" class="nb"/>
+<text x="724" y="266.0" class="nbt" text-anchor="middle">2</text>
+<polyline points="712,173 736,173 736,346 762,346" class="e" marker-end="url(#ah)"/>
+<circle cx="736" cy="322" r="10" class="nb"/>
+<text x="736" y="326" class="nbt" text-anchor="middle">5</text>
+<polyline points="712,207 744,207 744,28 1276,28 1276,52" class="e" marker-end="url(#ah)"/>
+<circle cx="1120" cy="28" r="10" class="nb"/>
+<text x="1120" y="32" class="nbt" text-anchor="middle">7</text>
+<polyline points="250,120 264,120 264,411 312,411" class="e" marker-end="url(#ah)"/>
+<circle cx="281" cy="397" r="10" class="nb"/>
+<text x="281" y="401" class="nbt" text-anchor="middle">3</text>
+<polyline points="250,150 272,150 272,173 312,173" class="e" marker-end="url(#ah)"/>
+<circle cx="281" cy="159" r="10" class="nb"/>
+<text x="281" y="163" class="nbt" text-anchor="middle">4</text>
+<polyline points="1162,920 1162,850 1572,850 1572,112 1564,112" class="e e-dash" marker-end="url(#ah)"/>
+<circle cx="1572" cy="705.0" r="10" class="nb"/>
+<text x="1572" y="709.0" class="nbt" text-anchor="middle">9</text>
+</svg>
