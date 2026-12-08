@@ -13,3 +13,5 @@ __pycache__/
 # frontend
 node_modules/
 frontend/dist/
+.hallmark/
+*.tsbuildinfo

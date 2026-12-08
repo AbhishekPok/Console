@@ -55,3 +55,26 @@ class AuditEntry(Base):
     action: Mapped[str] = mapped_column(String(32))
     target: Mapped[str] = mapped_column(String(512))
     detail: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class ActionRequest(Base):
+    """A write action someone asked for. It runs only after a different person approves it."""
+
+    __tablename__ = "action_requests"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    action: Mapped[str] = mapped_column(String(32))
+    resource_id: Mapped[int] = mapped_column(Integer, index=True)
+    # A copy of what the target was when asked, so history stays readable after the resource changes.
+    target: Mapped[dict] = mapped_column(JSON, default=dict)
+    reason: Mapped[str] = mapped_column(Text)
+    requested_by: Mapped[str] = mapped_column(String(128))
+    requested_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    # pending | rejected | cancelled | expired | succeeded | failed
+    status: Mapped[str] = mapped_column(String(16), default="pending", index=True)
+    decided_by: Mapped[str] = mapped_column(String(128), default="")
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    decision_note: Mapped[str] = mapped_column(Text, default="")
+    mode: Mapped[str] = mapped_column(String(16), default="dry_run")
+    result: Mapped[str] = mapped_column(Text, default="")

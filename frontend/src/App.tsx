@@ -7,6 +7,7 @@ import { Inventory } from "./pages/Inventory";
 import { Sources } from "./pages/Sources";
 import { Audit } from "./pages/Audit";
 import { Settings } from "./pages/Settings";
+import { Actions } from "./pages/Actions";
 import { AccountIsland } from "./AccountIsland";
 import { Icon } from "./icons";
 
@@ -17,6 +18,7 @@ export function App() {
   const [checked, setChecked] = useState(false);
   const [error, setError] = useState("");
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSE_KEY) === "1");
+  const [waiting, setWaiting] = useState(0);
 
   const load = useCallback(() => {
     api
@@ -33,6 +35,19 @@ export function App() {
   }, []);
 
   useEffect(load, [load]);
+
+  // How many requests wait for approval, shown as a badge on the Actions link.
+  useEffect(() => {
+    if (!me) return;
+    const poll = () =>
+      api
+        .actionRequests("pending")
+        .then((r) => setWaiting(r.length))
+        .catch(() => setWaiting(0));
+    poll();
+    const t = setInterval(poll, 20_000);
+    return () => clearInterval(t);
+  }, [me]);
 
   if (!checked) return <p className="muted pad">Loading…</p>;
   if (!me) return <Login onLoggedIn={load} error={error} />;
@@ -52,6 +67,7 @@ export function App() {
     { to: "/", label: "Overview", icon: "overview" as const, show: true },
     { to: "/inventory", label: "Inventory", icon: "inventory" as const, show: true },
     { to: "/sources", label: "Sources", icon: "sources" as const, show: true },
+    { to: "/actions", label: "Actions", icon: "actions" as const, show: true, badge: waiting },
     { to: "/audit", label: "Audit", icon: "audit" as const, show: me.roles.includes("admin") },
   ];
 
@@ -77,6 +93,11 @@ export function App() {
               <NavLink key={l.to} to={l.to} end={l.to === "/"} data-label={l.label} aria-label={l.label}>
                 <Icon name={l.icon} />
                 <span className="label">{l.label}</span>
+                {"badge" in l && l.badge ? (
+                  <span className="badge" aria-label={`${l.badge} waiting`}>
+                    {l.badge}
+                  </span>
+                ) : null}
               </NavLink>
             ))}
         </nav>
@@ -93,7 +114,8 @@ export function App() {
         </header>
         <Routes>
           <Route path="/" element={<Overview />} />
-          <Route path="/inventory" element={<Inventory />} />
+          <Route path="/inventory" element={<Inventory canRequest={me.roles.includes("operator")} />} />
+          <Route path="/actions" element={<Actions me={me} />} />
           <Route path="/sources" element={<Sources canRun={me.roles.includes("operator")} />} />
           <Route
             path="/audit"

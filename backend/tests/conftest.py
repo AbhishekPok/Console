@@ -7,7 +7,9 @@ from app.main import create_app
 
 @pytest.fixture
 def settings(tmp_path) -> Settings:
+    # _env_file=None: tests never read the developer's backend/.env (pydantic-settings would merge its dicts).
     return Settings(
+        _env_file=None,
         env="development",
         database_url=f"sqlite:///{tmp_path / 'test.db'}",
         session_secret="test-secret-test-secret-test-secret",
